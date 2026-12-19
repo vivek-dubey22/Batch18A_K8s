@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: backend
+data:
+  NODE_ENV: "production"
+  TRUST_PROXY: "1"                              # one proxy (the ALB) in front of the app
+  CORS_ORIGIN: "http://a94718fb1d96349e4af2c350f67fa24d-1450095720.ap-south-1.elb.amazonaws.com"    # set after the Ingress gets its address, then restart

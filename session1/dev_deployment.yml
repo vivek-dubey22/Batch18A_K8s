@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devnginx
+  namespace: dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: devnginx
+  template:
+    metadata:
+      labels:
+        app: devnginx
+    spec:
+      containers:
+        - name: devnginx
+          image: nginx
+          ports:
+            - name: http
+              containerPort: 80
+  
